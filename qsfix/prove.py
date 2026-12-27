@@ -18,7 +18,7 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .find import scan
+from .find import Module, scan
 from .fix import HELPER, _is_test
 
 HERE = str(Path(__file__).resolve().parent.parent)
@@ -64,6 +64,9 @@ def prove(original: Path, fixed: Path) -> Proof:
     same = bool(helpers) and all(p.read_bytes() == HELPER.read_bytes() for p in helpers)
     proof.add(same, "the quantum-safe helper is unchanged")
 
+    changed = other_changes(original, fixed)
+    proof.add(not changed, "nothing but the key calls was changed", ", ".join(changed))
+
     left, unreadable = scan(fixed)
     left = [f for f in left if not _is_test(f.file) and Path(f.file).name != HELPER.name and f.action not in ("decrypt", "verify")]
     detail = ", ".join([f"{f.file}:{f.line} {f.action}" for f in left] + unreadable)
@@ -95,6 +98,62 @@ def prove(original: Path, fixed: Path) -> Proof:
     proof.add(not seen, "no old-style key is made or used to protect data while running",
               ", ".join(f"{what} at {Path(where).name}" for what, where in seen))
     return proof
+
+
+def other_changes(original: Path, fixed: Path) -> list[str]:
+    """List files that differ by more than swapping old key calls for new ones.
+
+    Added after the first round, when seven bad fixes got through: running a program
+    shows that it works, not that it still checks signatures or keeps keys private.
+    """
+    def files(root: Path) -> dict[str, Path]:
+        return {
+            str(p.relative_to(root)): p for p in root.rglob("*")
+            if p.is_file() and p.name != HELPER.name and "__pycache__" not in p.parts
+        }
+
+    before, after = files(original), files(fixed)
+    different = sorted(set(before) ^ set(after))
+    for name in sorted(set(before) & set(after)):
+        if before[name].read_bytes() == after[name].read_bytes():
+            continue
+        if not name.endswith(".py") or _shape(before[name]) != _shape(after[name]):
+            different.append(name)
+    return different
+
+
+def _shape(path: Path) -> str:
+    """The code with every key call replaced by a plain label, old and new alike."""
+    module = Module(path.name, path.read_text(encoding="utf-8"))
+    label = {}
+    for f in module.findings():
+        if f.action == "make":
+            label[id(f.node)] = "MAKE"
+        elif f.action == "load":
+            label[id(f.node)] = "LOAD private" if "private" in module.library_name(f.node.func) else "LOAD public"
+        elif f.action in ("encrypt", "sign"):
+            label[id(f.node)] = "DROP OPTIONS"
+
+    class Relabel(ast.NodeTransformer):
+        def visit_Call(self, node: ast.Call) -> ast.AST:
+            what = label.get(id(node), "")
+            self.generic_visit(node)
+            name = ast.unparse(node.func)
+            if what == "MAKE" or name in ("quantum_safe.generate_encryption_key", "quantum_safe.generate_signing_key"):
+                return ast.Constant("KEY")
+            if what.startswith("LOAD") or name in ("quantum_safe.load_private_key", "quantum_safe.load_public_key"):
+                node.func = ast.Constant(what or "LOAD " + name.split("_")[2])
+            if what == "DROP OPTIONS":
+                node.args, node.keywords = node.args[:1], []
+            return node
+
+        def visit_Import(self, node: ast.Import) -> ast.AST | None:
+            return None if [a.name for a in node.names] == ["quantum_safe"] else node
+
+        def visit_ImportFrom(self, node: ast.ImportFrom) -> ast.AST | None:
+            return None if node.level and [a.name for a in node.names] == ["quantum_safe"] else node
+
+    return ast.dump(Relabel().visit(module.tree))
 
 
 def _secret(path: Path) -> bytes:

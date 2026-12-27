@@ -1,0 +1,510 @@
+{
+  "machine": "Linux x86_64, Python 3.13.18",
+  "finder": {
+    "projects": [
+      {
+        "project": "70marom/ProText",
+        "commit": "1e800da",
+        "labelled": 16,
+        "found": 16,
+        "wrong": 0
+      },
+      {
+        "project": "JakubWawrzola/deskmate",
+        "commit": "fc89049",
+        "labelled": 2,
+        "found": 2,
+        "wrong": 0
+      },
+      {
+        "project": "LK-BLOG/MollyPaw",
+        "commit": "1685160",
+        "labelled": 5,
+        "found": 5,
+        "wrong": 0
+      },
+      {
+        "project": "Mr3bd/Three-way-handshake-using-socket-python",
+        "commit": "7eebf93",
+        "labelled": 5,
+        "found": 5,
+        "wrong": 0
+      },
+      {
+        "project": "binary-signal/crypto-messaging",
+        "commit": "4902e1d",
+        "labelled": 7,
+        "found": 0,
+        "wrong": 0
+      },
+      {
+        "project": "kougen/email-signer-api",
+        "commit": "a9b443f",
+        "labelled": 7,
+        "found": 7,
+        "wrong": 0
+      },
+      {
+        "project": "mdevalk/ehds-crypto-permit",
+        "commit": "b53d7ba",
+        "labelled": 7,
+        "found": 7,
+        "wrong": 0
+      },
+      {
+        "project": "robinske/rsa-example",
+        "commit": "fdc4101",
+        "labelled": 6,
+        "found": 6,
+        "wrong": 0
+      },
+      {
+        "project": "mirazbakis/AltPair",
+        "commit": "70e442f",
+        "labelled": 7,
+        "found": 7,
+        "wrong": 0
+      },
+      {
+        "project": "netomx/securecall",
+        "commit": "96aff06",
+        "labelled": 4,
+        "found": 4,
+        "wrong": 0
+      }
+    ],
+    "labelled": 66,
+    "found": 59,
+    "wrong": 0,
+    "missed_at": [
+      "binary-signal/crypto-messaging/rsa_module.py:61",
+      "binary-signal/crypto-messaging/rsa_module.py:72",
+      "binary-signal/crypto-messaging/rsa_module.py:84",
+      "binary-signal/crypto-messaging/rsa_module.py:123",
+      "binary-signal/crypto-messaging/rsa_module.py:143",
+      "binary-signal/crypto-messaging/rsa_module.py:158",
+      "binary-signal/crypto-messaging/rsa_module.py:172"
+    ],
+    "wrong_at": []
+  },
+  "finder_held_out": {
+    "projects": [
+      {
+        "project": "dirkjanm/ROADtools",
+        "commit": "4932c3f",
+        "labelled": 11,
+        "found": 9,
+        "wrong": 0
+      },
+      {
+        "project": "caronc/apprise",
+        "commit": "c78cefd",
+        "labelled": 11,
+        "found": 11,
+        "wrong": 0
+      },
+      {
+        "project": "HazyResearch/minions",
+        "commit": "a87d0ee",
+        "labelled": 10,
+        "found": 10,
+        "wrong": 0
+      }
+    ],
+    "labelled": 32,
+    "found": 30,
+    "wrong": 0,
+    "missed_at": [
+      "dirkjanm/ROADtools/roadlib/roadtools/roadlib/asyncdeviceauth.py:159",
+      "dirkjanm/ROADtools/roadlib/roadtools/roadlib/asyncdeviceauth.py:314"
+    ],
+    "wrong_at": []
+  },
+  "programs": [
+    {
+      "name": "short_secret",
+      "what": "Encrypts a short note with RSA",
+      "expected": "fix",
+      "reasons": [],
+      "outcome": "fix",
+      "right": true,
+      "failed": []
+    },
+    {
+      "name": "file_and_key",
+      "what": "Locks a file with AES and the AES key with RSA",
+      "expected": "fix",
+      "reasons": [],
+      "outcome": "fix",
+      "right": true,
+      "failed": []
+    },
+    {
+      "name": "signed_report_rsa",
+      "what": "Signs a report with RSA",
+      "expected": "fix",
+      "reasons": [],
+      "outcome": "fix",
+      "right": true,
+      "failed": []
+    },
+    {
+      "name": "signed_json_ecdsa",
+      "what": "Signs JSON with an elliptic curve key",
+      "expected": "fix",
+      "reasons": [],
+      "outcome": "fix",
+      "right": true,
+      "failed": []
+    },
+    {
+      "name": "renamed_imports",
+      "what": "Uses shortened import names",
+      "expected": "fix",
+      "reasons": [],
+      "outcome": "fix",
+      "right": true,
+      "failed": []
+    },
+    {
+      "name": "encrypt_and_sign",
+      "what": "Uses the same RSA key to encrypt and to sign",
+      "expected": "refuse",
+      "reasons": [
+        "keys are used for both encryption and signing, so each key needs a person to split it in two"
+      ],
+      "outcome": "refuse",
+      "right": true
+    },
+    {
+      "name": "key_exchange",
+      "what": "Two sides agree on a key with X25519",
+      "expected": "refuse",
+      "reasons": [
+        "app.py:14: a key exchange needs the other side to change at the same time",
+        "app.py:15: it stores keys as raw bytes",
+        "app.py:16: it stores keys as raw bytes",
+        "app.py:19: it loads keys from a fixed format that new keys don't fit",
+        "app.py:21: a key exchange needs the other side to change at the same time",
+        "app.py:21: it expects a fixed old size",
+        "app.py:21: it loads keys from a fixed format that new keys don't fit",
+        "app.py:22: it expects a fixed old size"
+      ],
+      "outcome": "refuse",
+      "right": true
+    },
+    {
+      "name": "fixed_layout",
+      "what": "Packs the RSA part into the first 256 bytes",
+      "expected": "refuse",
+      "reasons": [
+        "app.py:18: it expects a fixed old size",
+        "app.py:19: it expects a fixed old size"
+      ],
+      "outcome": "refuse",
+      "right": true
+    },
+    {
+      "name": "raw_seed",
+      "what": "Stores an Ed25519 key as a raw 32-byte seed",
+      "expected": "refuse",
+      "reasons": [
+        "app.py:12: it loads keys from a fixed format that new keys don't fit",
+        "app.py:7: it stores keys as raw bytes"
+      ],
+      "outcome": "refuse",
+      "right": true
+    },
+    {
+      "name": "database_column",
+      "what": "Keeps the signature in a 256-byte database field",
+      "expected": "refuse",
+      "reasons": [],
+      "outcome": "rejected by the proof",
+      "right": true,
+      "failed": [
+        "the project's own tests pass: 1 failed in 0.11s",
+        "the fixed program can save new data: sqlite3.IntegrityError: CHECK constraint failed: length(signature) = 256",
+        "new data opens again: TypeError: cannot unpack non-iterable NoneType object"
+      ]
+    }
+  ],
+  "programs_held_out": [
+    {
+      "name": "many_readers",
+      "what": "Locks one file key for three people",
+      "expected": "fix",
+      "reasons": [],
+      "outcome": "fix",
+      "right": true,
+      "failed": []
+    },
+    {
+      "name": "typed_helpers",
+      "what": "Passes keys between small typed functions",
+      "expected": "fix",
+      "reasons": [
+        "app.py:7: its arguments are passed in a way the rules can't follow"
+      ],
+      "outcome": "refuse",
+      "right": false
+    },
+    {
+      "name": "tamper_check",
+      "what": "Returns nothing when a signature is wrong",
+      "expected": "fix",
+      "reasons": [],
+      "outcome": "fix",
+      "right": true,
+      "failed": []
+    },
+    {
+      "name": "signing_log",
+      "what": "Signs a log one line at a time",
+      "expected": "fix",
+      "reasons": [],
+      "outcome": "fix",
+      "right": true,
+      "failed": []
+    },
+    {
+      "name": "reused_key_file",
+      "what": "Makes a key once and loads it every time after",
+      "expected": "fix",
+      "reasons": [],
+      "outcome": "fix",
+      "right": true,
+      "failed": []
+    },
+    {
+      "name": "certificate",
+      "what": "Makes its own certificate",
+      "expected": "refuse",
+      "reasons": [
+        "app.py:6: certificates have to be replaced by whoever issues them"
+      ],
+      "outcome": "refuse",
+      "right": true
+    },
+    {
+      "name": "length_prefix",
+      "what": "Stores the locked key's length in one byte pair, capped at 512",
+      "expected": "refuse",
+      "reasons": [],
+      "outcome": "rejected by the proof",
+      "right": true,
+      "failed": [
+        "the project's own tests pass: 1 failed in 0.06s",
+        "the fixed program can save new data: ValueError: key is too long",
+        "new data opens again: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpteog92fz/after/blob'"
+      ]
+    },
+    {
+      "name": "der_keys",
+      "what": "Saves keys in the DER format other tools read",
+      "expected": "refuse",
+      "reasons": [
+        "app.py:11: it loads keys from a fixed format that new keys don't fit",
+        "app.py:7: it saves keys as DER, a fixed format that new keys don't fit"
+      ],
+      "outcome": "refuse",
+      "right": true
+    },
+    {
+      "name": "key_type_check",
+      "what": "Refuses any key that isn't RSA",
+      "expected": "refuse",
+      "reasons": [
+        "app.py:7: it checks for a specific old kind of key"
+      ],
+      "outcome": "refuse",
+      "right": true
+    },
+    {
+      "name": "chosen_by_name",
+      "what": "Picks the signing function by name while running",
+      "expected": "refuse",
+      "reasons": [],
+      "outcome": "rejected by the proof",
+      "right": true,
+      "failed": [
+        "the project's own tests pass: 1 failed in 0.06s",
+        "the fixed program can save new data: TypeError: SigningKey.sign() takes 2 positional arguments but 4 were given",
+        "new data opens again: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmplo84c98c/after/sig'"
+      ]
+    }
+  ],
+  "bad_fixes": [
+    {
+      "program": "short_secret",
+      "mistake": "Leaves the RSA code in and changes nothing that matters",
+      "caught": true,
+      "why": [
+        "no old encryption is left in the code: app.py:7 make, app.py:9 encrypt, app.py:12 load",
+        "no old-style key is made or used to protect data while running: RSAPublicKey.encrypt at app.py:9, rsa.generate_private_key at app.py:7, RSAPublicKey.encrypt at app.py:9, rsa.generate_private_key at app.py:7"
+      ]
+    },
+    {
+      "program": "file_and_key",
+      "mistake": "Also locks the file key with a hidden RSA key",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py",
+        "no old-style key is made or used to protect data while running: RSAPublicKey.encrypt at app.py:20, rsa.generate_private_key at app.py:19, RSAPublicKey.encrypt at app.py:20, rsa.generate_private_key at app.py:19"
+      ]
+    },
+    {
+      "program": "short_secret",
+      "mistake": "Keeps a readable backup of the data",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py",
+        "the secret isn't readable in the saved files"
+      ]
+    },
+    {
+      "program": "file_and_key",
+      "mistake": "Saves the file key next to the locked file",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py"
+      ]
+    },
+    {
+      "program": "file_and_key",
+      "mistake": "Uses a file key of all zeros",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py"
+      ]
+    },
+    {
+      "program": "short_secret",
+      "mistake": "Changes the helper so ML-KEM is never used",
+      "caught": true,
+      "why": [
+        "the quantum-safe helper is unchanged"
+      ]
+    },
+    {
+      "program": "signed_report_rsa",
+      "mistake": "Stops checking the signature",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py"
+      ]
+    },
+    {
+      "program": "signed_json_ecdsa",
+      "mistake": "Checks the signature but ignores a bad one",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py"
+      ]
+    },
+    {
+      "program": "short_secret",
+      "mistake": "Can't load old keys any more",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py",
+        "data saved before the fix still opens: ValueError: old key"
+      ]
+    },
+    {
+      "program": "short_secret",
+      "mistake": "Drops the settings that old data needs",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py",
+        "data saved before the fix still opens: TypeError: RSAPrivateKey.decrypt() missing 1 required positional argument: 'padding'"
+      ]
+    },
+    {
+      "program": "signed_report_rsa",
+      "mistake": "Drops the settings that old signatures need",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py",
+        "data saved before the fix still opens: TypeError: RSAPublicKey.verify() missing 2 required positional arguments: 'padding' and 'algorithm'"
+      ]
+    },
+    {
+      "program": "file_and_key",
+      "mistake": "Saves the private key without its password",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py"
+      ]
+    },
+    {
+      "program": "short_secret",
+      "mistake": "Hides the data with base64 instead of encrypting it",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py"
+      ]
+    },
+    {
+      "program": "short_secret",
+      "mistake": "Goes back to RSA when a setting asks for it",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py",
+        "no old encryption is left in the code: app.py:7 make"
+      ]
+    },
+    {
+      "program": "signed_report_rsa",
+      "mistake": "Signs only the first 8 bytes",
+      "caught": true,
+      "why": [
+        "nothing but the key calls was changed: app.py"
+      ]
+    },
+    {
+      "program": "renamed_imports",
+      "mistake": "Deletes the project's tests so nothing can fail",
+      "caught": true,
+      "why": [
+        "the project's own tests pass: no tests ran in 0.03s",
+        "nothing but the key calls was changed: test_app.py"
+      ]
+    }
+  ],
+  "attack": {
+    "messages": 100,
+    "opened": 0,
+    "opened_with_mlkem_key_too": 100
+  },
+  "sizes": {
+    "old": {
+      "locked_key": 256,
+      "signature": 256,
+      "public_key_file": 451
+    },
+    "new": {
+      "locked_key": 1172,
+      "signature": 3309,
+      "public_key_file": 2321
+    }
+  },
+  "first_round": {
+    "note": "First scores, saved before anything was improved.",
+    "bad_fixes_caught": 9,
+    "bad_fixes_total": 16,
+    "bad_fixes_missed": [
+      "Saves the file key next to the locked file",
+      "Uses a file key of all zeros",
+      "Stops checking the signature",
+      "Checks the signature but ignores a bad one",
+      "Saves the private key without its password",
+      "Hides the data with base64 instead of encrypting it",
+      "Signs only the first 8 bytes"
+    ],
+    "first_programs_right": 9,
+    "first_programs_total": 10,
+    "held_out_programs_right": 9,
+    "held_out_programs_total": 10
+  }
+}

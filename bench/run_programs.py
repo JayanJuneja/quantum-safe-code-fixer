@@ -36,7 +36,7 @@ def check(folder):
 def lay_out(folder: Path, code: str) -> None:
     folder.mkdir(parents=True)
     # Signed data is meant to be readable, so only encrypted data has a secret to look for.
-    secret = b"never saved" if ".sign(" in code else b"the plan is in the blue folder"
+    secret = b"never saved" if ".verify(" in code else b"the plan is in the blue folder"
     (folder / "app.py").write_text(code)
     (folder / "test_app.py").write_text(TESTS)
     (folder / "old_data.py").write_text(OLD_DATA.format(secret=secret))

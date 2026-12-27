@@ -1,0 +1,18 @@
+{
+  "note": "First scores, saved before anything was improved.",
+  "bad_fixes_caught": 9,
+  "bad_fixes_total": 16,
+  "bad_fixes_missed": [
+    "Saves the file key next to the locked file",
+    "Uses a file key of all zeros",
+    "Stops checking the signature",
+    "Checks the signature but ignores a bad one",
+    "Saves the private key without its password",
+    "Hides the data with base64 instead of encrypting it",
+    "Signs only the first 8 bytes"
+  ],
+  "first_programs_right": 9,
+  "first_programs_total": 10,
+  "held_out_programs_right": 9,
+  "held_out_programs_total": 10
+}
