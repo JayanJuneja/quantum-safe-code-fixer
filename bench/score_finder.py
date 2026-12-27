@@ -8,7 +8,7 @@ from pathlib import Path
 
 from qsfix.find import Module
 
-from .real_labels import PROJECTS
+from .real_labels import HELD_OUT, PROJECTS
 
 DOWNLOADS = Path(__file__).parent / "downloads"
 
@@ -31,9 +31,9 @@ def spans(source: str, lines: list[int]) -> list[tuple[int, int]]:
     return [min((s for s in statements if s[0] <= line <= s[1]), key=lambda s: s[1] - s[0]) for line in lines]
 
 
-def score() -> dict:
+def score(projects: list) -> dict:
     rows, missed, wrong = [], [], []
-    for repo, commit, files in PROJECTS:
+    for repo, commit, files in projects:
         folder = fetch(repo, commit)
         hit = labelled = extra = 0
         for name, lines in files.items():
@@ -60,7 +60,10 @@ def score() -> dict:
 
 
 if __name__ == "__main__":
-    result = score()
-    for r in result["projects"]:
-        print(f"{r['found']}/{r['labelled']} found, {r['wrong']} wrong  {r['project']}")
-    print(f"TOTAL {result['found']}/{result['labelled']}, wrong {result['wrong']}\nmissed {result['missed_at']}\nwrong {result['wrong_at']}")
+    for title, projects in (("First ten projects", PROJECTS), ("Held-out projects", HELD_OUT)):
+        result = score(projects)
+        print(title)
+        for r in result["projects"]:
+            print(f"  {r['found']}/{r['labelled']} found, {r['wrong']} wrong  {r['project']}")
+        print(f"  TOTAL {result['found']}/{result['labelled']}, {result['wrong']} wrong")
+        print(f"  missed: {result['missed_at']}\n  wrong: {result['wrong_at']}")
